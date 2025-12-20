@@ -40,66 +40,65 @@ const ProductDetail = () => {
   }
 
   return (
-    <div className="w-full mx-auto py-10 px-4 mt-24 h-screen bg-[#e0e0de] ">
-      <div className="flex flex-col md:flex-row gap-6 rounded-3xl">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-5xl h-96 object-contain"
-        />
-        <div className="flex-1 space-y-4">
-          <h1 className="text-3xl font-bold">{product.name}</h1>
-          <p className="text-gray-700 font-bold text-xl">Rs {product.price}</p>
+   
+    <div className="w-full mx-auto py-10 px-4 mt-24 min-h-screen bg-[#e0e0de]">
+  <div className="flex flex-col md:flex-row gap-6 rounded-3xl items-center md:items-start">
+    <img
+      src={product.image}
+      alt={product.name}
+      className="w-full md:w-1/2 lg:w-5/12 h-64 sm:h-80 md:h-96 object-contain"
+    />
+    <div className="flex-1 space-y-4 w-full md:w-1/2">
+      <h1 className="text-2xl sm:text-3xl font-bold">{product.name}</h1>
+      <p className="text-gray-700 font-bold text-lg sm:text-xl">Rs {product.price}</p>
 
-         
-          <div className="space-y-2">
-            <label className="font-semibold">Size:</label>
-            <select
-              value={size}
-              onChange={(e) => setSize(e.target.value)}
-              className="border p-2 rounded w-full"
-            >
-              <option>S</option>
-              <option>M</option>
-              <option>L</option>
-            </select>
-          </div>
-
-         
-          <div className="space-y-2">
-            <label className="font-semibold">Color:</label>
-            <select
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="border p-2 rounded w-full"
-            >
-              <option>Yellow</option>
-              <option>Green</option>
-              <option>Red</option>
-            </select>
-          </div>
-
-          
-          <div className="space-y-2">
-            <label className="font-semibold">Quantity:</label>
-            <input
-              type="number"
-              min="1"
-              value={quantity}
-              onChange={(e) => setQuantity(parseInt(e.target.value))}
-              className="border p-2 rounded w-full"
-            />
-          </div>
-
-          <button
-            onClick={handleAddToCart}
-            className="bg-black text-white py-2 px-4 rounded mt-4 w-full"
-          >
-            Add to Cart
-          </button>
-        </div>
+      <div className="space-y-2">
+        <label className="font-semibold">Size:</label>
+        <select
+          value={size}
+          onChange={(e) => setSize(e.target.value)}
+          className="border p-2 rounded w-full"
+        >
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+        </select>
       </div>
+
+      <div className="space-y-2">
+        <label className="font-semibold">Color:</label>
+        <select
+          value={color}
+          onChange={(e) => setColor(e.target.value)}
+          className="border p-2 rounded w-full"
+        >
+          <option>Yellow</option>
+          <option>Green</option>
+          <option>Red</option>
+        </select>
+      </div>
+
+      <div className="space-y-2">
+        <label className="font-semibold">Quantity:</label>
+        <input
+          type="number"
+          min="1"
+          value={quantity}
+          onChange={(e) => setQuantity(parseInt(e.target.value))}
+          className="border p-2 rounded w-full"
+        />
+      </div>
+
+      <button
+        onClick={handleAddToCart}
+        className="bg-black text-white py-2 px-4 rounded mt-4 w-full hover:bg-gray-800 transition"
+      >
+        Add to Cart
+      </button>
     </div>
+  </div>
+</div>
+
   );
 };
 

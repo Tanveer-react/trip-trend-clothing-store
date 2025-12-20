@@ -35,57 +35,67 @@ export default function Cart(){
   }
 
   return (
+  
+
     <div className="w-full h-auto mx-auto py-10 px-4 bg-[#eeeee0]">
-      <h1 className="text-3xl font-bold mb-6 text-center">Your Cart</h1>
-      <div className="space-y-4">
-        {cart.map((item, index) => (
-          <div key={index} className="flex gap-4 items-center p-4 ">
-            <img
-              src={item.image}
-              alt={item.name}
-              className="w-24 h-24 object-cover rounded"
-            />
-            <div className="flex gap-8 space-y-1">
-              <h2 className="font-bold text-lg">{item.name}</h2>
-              <p>Size: {item.size}</p>
-              <p>Color: {item.color}</p>
-              <p className="font-semibold">Price: Rs {item.price}</p>
-
-              <div className="flex items-center gap-2 mt-2">
-                <button
-                  onClick={() => handleQuantityChange(index, -1)}
-                  className="px-2 bg-gray-200 rounded hover:bg-gray-300"
-                >
-                  -
-                </button>
-                <span>{item.quantity}</span>
-                <button
-                  onClick={() => handleQuantityChange(index, 1)}
-                  className="px-2 bg-gray-200 rounded hover:bg-gray-300"
-                >
-                  +
-                </button>
-
-                <button
-                  onClick={() => handleRemoveItem(index)}
-                  className="ml-4 text-red-500 hover:text-red-700"
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-            <p className="font-bold text-lg">Rs {item.price * item.quantity}</p>
+  <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-center">Your Cart</h1>
+  <div className="space-y-4">
+    {cart.map((item, index) => (
+      <div
+        key={index}
+        className="flex flex-col sm:flex-row sm:justify-between gap-4 items-start sm:items-center p-4 bg-white rounded-lg shadow-sm"
+      >
+        <img
+          src={item.image}
+          alt={item.name}
+          className="w-full sm:w-24 h-24 object-cover rounded"
+        />
+        <div className="flex flex-col sm:flex-row sm:justify-between flex-1 gap-2 sm:gap-8 mt-2 sm:mt-0">
+          <div className="space-y-1">
+            <h2 className="font-bold text-lg">{item.name}</h2>
+            <p>Size: {item.size}</p>
+            <p>Color: {item.color}</p>
+            <p className="font-semibold">Price: Rs {item.price}</p>
           </div>
-        ))}
-      </div>
 
-      <div className="mt-6 flex justify-between items-center border-t pt-4">
-        <p className="text-xl font-bold">Total: Rs {totalAmount}</p>
-        <button className="bg-black text-white py-2 px-4 rounded">
-          <Link to="/checkout">Checkout</Link>
-        </button>
+          <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 mt-2 sm:mt-0">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => handleQuantityChange(index, -1)}
+                className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+              >
+                -
+              </button>
+              <span>{item.quantity}</span>
+              <button
+                onClick={() => handleQuantityChange(index, 1)}
+                className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              onClick={() => handleRemoveItem(index)}
+              className="text-red-500 hover:text-red-700 mt-2 sm:mt-4"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+        <p className="font-bold text-lg mt-2 sm:mt-0">Rs {item.price * item.quantity}</p>
       </div>
-    </div>
+    ))}
+  </div>
+
+  <div className="mt-6 flex flex-col sm:flex-row justify-between items-center border-t pt-4 gap-4 sm:gap-0">
+    <p className="text-xl font-bold">Total: Rs {totalAmount}</p>
+    <button className="bg-black text-white py-2 px-4 rounded w-full sm:w-auto">
+      <Link to="/checkout">Checkout</Link>
+    </button>
+  </div>
+</div>
+
   );
 };
 

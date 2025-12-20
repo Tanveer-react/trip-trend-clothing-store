@@ -44,9 +44,11 @@ export default function Navbar() {
              <li><Link to="/shop"  className="text-3xl " onClick={close}>Shop</Link></li>
             <li><Link to="/about" className="text-3xl "  onClick={close}>About</Link></li>
             <li><Link to="/contact" className="text-3xl" onClick={close}>Contact</Link></li>
+               <li><Link to="/cart" className="text-3xl" onClick={close}><FaCartArrowDown /></Link></li>
           </ul>
         </div>
-      )}
+      )
+    }
     </header>
   );
 }
