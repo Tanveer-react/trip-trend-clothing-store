@@ -9,6 +9,7 @@ import ProductDetail from "./component/productdeatil";
 
 import Cart from "./component/cart";
 import Checkout from "./checkout";
+import NotFound from "./component/notfound";
 
 const App = () => {
   return (
@@ -22,7 +23,7 @@ const App = () => {
         <Route path="/product" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="*" element={<NotFound/>} />
       </Routes>
     </>
   );

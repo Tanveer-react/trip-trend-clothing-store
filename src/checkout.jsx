@@ -45,7 +45,7 @@ const Checkout = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Validation
+   
     for (const key in delivery) {
       if (!delivery[key]) {
         alert(`Please fill ${key}`);
